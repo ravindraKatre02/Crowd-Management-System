@@ -1,0 +1,22 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand"><span class="brand-mark">K</span><span>Kloud<span>spot</span></span></div>
+      <div class="workspace"><small>WORKSPACE</small><strong>Central Plaza</strong><span class="chevron">⌄</span></div>
+      <nav>
+        <a routerLink="/overview" routerLinkActive="active"><span>⌂</span> Overview</a>
+        <a routerLink="/entries" routerLinkActive="active"><span>▣</span> Crowd entries</a>
+      </nav>
+    </div>
+    <div class="side-foot"><div class="help">?<span>Need help?</span></div><button (click)="auth.logout()">↪ <span>Sign out</span></button></div>
+  </aside>
+
+  <main class="main-content">
+    <header>
+      <button class="mobile-menu">☰</button>
+      <div class="crumb">Central Plaza <span>/</span> <b>{{ location }}</b></div>
+      <div class="header-right"><span class="live-dot"></span> Live updates <button class="bell">♧<i></i></button><div class="avatar">{{ initials }}</div></div>
+    </header>
+    <section class="content"><router-outlet /></section>
+  </main>
+</div>

@@ -1,0 +1,7 @@
+<div class="heading"><div><div class="eyebrow">VISITOR ACTIVITY</div><h1>Crowd entries</h1><p>Review entry and exit sessions returned by the backend.</p></div><button class="export" (click)="reload()">↻ &nbsp; Refresh</button></div>
+@if (analytics.error()) { <div class="error">{{ analytics.error() }}</div> }
+<div class="toolbar"><div class="search">⌕ <input [(ngModel)]="query" placeholder="Search visitors..." /></div><span class="result">{{ analytics.totalEntries() }} records</span></div>
+<div class="table-panel"><table><thead><tr><th>VISITOR</th><th>GENDER</th><th>ENTRY TIME</th><th>EXIT TIME</th><th>DWELL TIME</th><th>STATUS</th></tr></thead><tbody>
+  @for (row of filtered; track row.name + row.entry) { <tr><td><div class="visitor"><span>{{ row.initials }}</span><b>{{ row.name }}</b></div></td><td>{{ row.gender }}</td><td>{{ row.entry }}</td><td>{{ row.exit }}</td><td><b class="dwell">{{ row.dwell }}</b></td><td><span class="status" [class.exited]="row.status === 'Exited'">{{ row.status }}</span></td></tr> }
+  @empty { <tr><td colspan="6" class="empty">{{ analytics.loading() ? 'Loading records…' : 'No visitors found.' }}</td></tr> }
+</tbody></table><div class="pagination"><small>Page {{ page }}</small><div><button [disabled]="page === 1 || analytics.loading()" (click)="previous()">‹</button><button class="current">{{ page }}</button><button [disabled]="analytics.entries().length < pageSize || analytics.loading()" (click)="next()">›</button></div></div></div>

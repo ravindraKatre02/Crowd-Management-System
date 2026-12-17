@@ -1,0 +1,21 @@
+<div class="login-page">
+  <div class="login-brand"><span>K</span> Kloud<span>spot</span></div>
+  <div class="login-card">
+    <div class="eyebrow">CROWD INTELLIGENCE PLATFORM</div>
+    <h1>Welcome back</h1>
+    <p class="intro">Sign in to monitor your venue and keep people moving safely.</p>
+    <form (ngSubmit)="submit()">
+      <label for="email">Email address</label>
+      <input id="email" type="email" name="email" [(ngModel)]="email" placeholder="you@company.com" required />
+      <label for="password">Password</label>
+      <div class="password-field">
+        <input id="password" [type]="showPassword ? 'text' : 'password'" name="password" [(ngModel)]="password" placeholder="Enter your password" required />
+        <button type="button" (click)="showPassword = !showPassword">{{ showPassword ? 'Hide' : 'Show' }}</button>
+      </div>
+      @if (error) { <div class="error">{{ error }}</div> }
+      <button class="submit-button" type="submit" [disabled]="loading">{{ loading ? 'Signing in...' : 'Sign in' }} <span>→</span></button>
+    </form>
+    <div class="demo-note">Use the staging credentials supplied in the assessment email.</div>
+  </div>
+  <div class="login-footer">© 2026 Kloudspot <span>·</span> Crowd Management System</div>
+</div>

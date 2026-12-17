@@ -1,0 +1,25 @@
+:root {
+  --ink: #182333;
+  --muted: #7b8799;
+  --line: #e8ecf2;
+  --navy: #12213d;
+  --blue: #3365e8;
+  --green: #1da875;
+  --bg: #f7f9fc;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-width: 320px; min-height: 100%; }
+body { background: var(--bg); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.empty-chart::after { content: 'No occupancy data returned for this period'; position: absolute; inset: 48% 0 auto; text-align: center; color: #9aa5b4; font-size: 12px; }
+.loading-banner { display: flex; align-items: center; gap: 10px; margin: -12px 0 18px; padding: 11px 14px; border: 1px solid #dce7ff; border-radius: 8px; background: #f4f7ff; color: #3365e8; font-size: 12px; }
+.loading-banner small { color: #8492ab; margin-left: auto; font-size: 10px; }
+.spinner { width: 15px; height: 15px; border: 2px solid #cbd9ff; border-top-color: #3365e8; border-radius: 50%; animation: spin .75s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
